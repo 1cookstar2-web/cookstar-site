@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cookstarOS — The best of every OS.</title>
+  <meta name="description" content="cookstarOS combines the best of Windows, macOS and Android in one operating system. Watch the film and join the beta at cookstar.dev." />
+  <meta property="og:title" content="cookstarOS — The best of every OS." />
+  <meta property="og:description" content="Three worlds. One star. Join the beta." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%238affff' stroke-width='14' stroke-dasharray='188 64' stroke-dashoffset='-32' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ======================= NAV ======================= -->
+  <header class="nav" id="top">
+    <a class="nav-brand" href="#top" aria-label="cookstar.dev home">
+      <span class="pac-mark" data-pac data-size="34"></span>
+      <span class="brand-word">cookstar<span class="brand-tld">.dev</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#worlds">Three worlds</a>
+      <a href="#dock">The dock</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ghost nav-cta" href="#beta">Join the beta</a>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" style="--d:0">Introducing cookstarOS</p>
+        <h1 class="reveal" style="--d:1">The best of <span class="grad">every&nbsp;OS.</span></h1>
+        <p class="lede reveal" style="--d:2">
+          Windows multitasking. Mac flow. Android freedom. One operating system,
+          built from the best ideas of three worlds — and none of the baggage.
+        </p>
+        <div class="hero-actions reveal" style="--d:3">
+          <a class="btn btn-solid" href="#beta">Join the beta</a>
+          <button class="btn btn-ghost" id="watch-film" type="button">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg>
+            Watch with sound
+          </button>
+        </div>
+        <ul class="pellets reveal" style="--d:4" aria-label="Built from">
+          <li class="pellet" style="--c:#4cc2ff">Windows</li>
+          <li class="pellet" style="--c:#e8ecf5">macOS</li>
+          <li class="pellet" style="--c:#3ddc84">Android</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage reveal" style="--d:2">
+        <div class="phone" id="phone">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <video
+            id="film"
+            src="assets/cookstar-promo.mp4"
+            poster="assets/poster.jpg"
+            muted autoplay loop playsinline
+            aria-label="cookstarOS promotional film, 48 seconds"></video>
+          <div class="phone-bar" aria-hidden="true"></div>
+          <div class="film-progress" aria-hidden="true"><div class="film-progress-fill" id="film-progress"></div></div>
+          <div class="film-hud">
+            <button class="hud-btn" id="film-toggle" type="button" aria-label="Pause film">
+              <svg class="ic-pause" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="1" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="7.6" y="1" width="3.4" height="12" rx="1" fill="currentColor"/></svg>
+              <svg class="ic-play" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1 L11 7 L2 13 Z" fill="currentColor"/></svg>
+            </button>
+            <button class="hud-btn" id="film-sound" type="button" aria-label="Unmute film">
+              <svg class="ic-muted" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 5 H4 L8 1.5 V12.5 L4 9 H1 Z" fill="currentColor"/><path d="M10.5 4.5 L14.5 9.5 M14.5 4.5 L10.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="ic-sound" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 5 H4 L8 1.5 V12.5 L4 9 H1 Z" fill="currentColor"/><path d="M10.5 4.2 A 3.6 3.6 0 0 1 10.5 9.8 M12 2 A 6.4 6.4 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="phone-glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ======================= BEAT TICKER ======================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track">
+        <span>composed at 120&nbsp;bpm</span><i>✦</i><span>rendered at 60&nbsp;fps</span><i>✦</i>
+        <span>24 bars · 48 seconds</span><i>✦</i><span>7 sync hits, frame-exact</span><i>✦</i>
+        <span>sound &amp; picture, one grid</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ======================= THREE WORLDS ======================= -->
+    <section class="worlds" id="worlds">
+      <p class="eyebrow reveal">Three worlds</p>
+      <h2 class="reveal">Steal the best.<br /><span class="grad">Skip the rest.</span></h2>
+
+      <div class="cards">
+        <article class="card reveal" style="--c:#4cc2ff">
+          <div class="card-art art-snap" aria-hidden="true">
+            <div class="mini-win a"></div>
+            <div class="mini-win b"></div>
+            <div class="mini-cell t"></div>
+            <div class="mini-cell u"></div>
+          </div>
+          <p class="chip">From Windows</p>
+          <h3>Snap everything</h3>
+          <p>True split-screen multitasking. Windows glide onto a grid and lock
+             in — two apps, zero fiddling, every screen size.</p>
+        </article>
+
+        <article class="card reveal" style="--c:#e8ecf5; --d:1">
+          <div class="card-art art-dock" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="chip">From Mac</p>
+          <h3>Flow, not friction</h3>
+          <p>One dock. Every app. Zero clutter. Your whole system breathes in
+             a single strip of light at the bottom of the screen.</p>
+        </article>
+
+        <article class="card reveal" style="--c:#3ddc84; --d:2">
+          <div class="card-art art-widgets" aria-hidden="true">
+            <div class="mini-w big">20:26</div>
+            <div class="mini-w sm"></div>
+            <div class="mini-w sm on"></div>
+          </div>
+          <p class="chip">From Android</p>
+          <h3>Make it yours</h3>
+          <p>Widgets without limits. Clocks, weather, music, toggles — your
+             home screen is a canvas, not a contract.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= THE DOCK (interactive) ======================= -->
+    <section class="dockline" id="dock">
+      <p class="eyebrow reveal">Try it — straight from the film</p>
+      <h2 class="reveal">The dock follows <span class="grad">you.</span></h2>
+      <p class="lede center reveal">Move across it. On a phone, just tap it.</p>
+      <div class="dock reveal" id="live-dock" role="img" aria-label="Interactive dock demonstration with magnifying icons">
+        <button class="dock-icon" style="--g1:#5ad7ff; --g2:#3450ff" aria-label="Stars app">
+          <svg viewBox="0 0 40 40"><polygon points="20,4 23.35,14.2 33.86,12 26.7,20 33.86,28 23.35,25.8 20,36 16.65,25.8 6.14,28 13.3,20 6.14,12 16.65,14.2" fill="#fff"/></svg>
+        </button>
+        <button class="dock-icon" style="--g1:#4aa8ff; --g2:#1330b8" aria-label="Mail app">
+          <svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"><rect x="5" y="9" width="30" height="22" rx="4"/><path d="M5 12 L20 23 L35 12"/></g></svg>
+        </button>
+        <button class="dock-icon" style="--g1:#8affff; --g2:#2f7fb8" aria-label="Messages app">
+          <svg viewBox="0 0 40 40"><path d="M20 5 C11 5 4 11 4 19 C4 27 11 33 20 33 C22 33 24 32.6 26 32 L34 35 L31 27.5 C34 25 36 22 36 19 C36 11 29 5 20 5 Z" fill="#fff"/></svg>
+        </button>
+        <button class="dock-icon" style="--g1:#38bdf8; --g2:#0e5e8a" aria-label="Player app">
+          <svg viewBox="0 0 40 40"><polygon points="14,8 32,20 14,32" fill="#fff"/></svg>
+        </button>
+        <button class="dock-icon" style="--g1:#4f7bff; --g2:#1330b8" aria-label="Night app">
+          <svg viewBox="0 0 40 40"><path d="M27 6 C20 8 15 14 15 21 C15 28 20 33 26 34 C23 35.4 20 36 17 35 C9 33 4 26 5 18 C6 10 13 4.5 21 5 C23 5.1 25 5.4 27 6 Z" fill="#fff"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================= BETA ======================= -->
+    <section class="beta" id="beta">
+      <div class="beta-panel reveal">
+        <span class="pac-mark beta-mark" data-pac data-size="64"></span>
+        <h2>Three worlds. <span class="grad">One star.</span></h2>
+        <p class="lede center">Be first on the launchpad. The beta opens soon —
+           we'll send exactly one email when your build is ready.</p>
+        <form id="beta-form" novalidate>
+          <label class="visually-hidden" for="beta-email">Email address</label>
+          <input id="beta-email" name="email" type="email" inputmode="email"
+                 placeholder="you@galaxy.dev" autocomplete="email" required />
+          <button class="btn btn-solid" type="submit">Join the beta&nbsp;→</button>
+        </form>
+        <p class="form-note" id="form-note" role="status">No spam. One launch email, then silence.</p>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="faq" id="faq">
+      <p class="eyebrow reveal">Questions</p>
+      <h2 class="reveal">Before you ask</h2>
+      <div class="faq-list reveal">
+        <details>
+          <summary>What actually is cookstarOS?<span class="faq-star" aria-hidden="true">✦</span></summary>
+          <div class="faq-body"><p>A desktop-and-mobile operating system that re-implements the
+            three features people refuse to live without: Windows-grade window snapping,
+            a Mac-grade dock, and Android-grade home-screen widgets — on one kernel,
+            with one design language.</p></div>
+        </details>
+        <details>
+          <summary>Which devices will the beta support?<span class="faq-star" aria-hidden="true">✦</span></summary>
+          <div class="faq-body"><p>The first wave targets mainstream x86 laptops and a short list of
+            ARM handsets. The installer checks your hardware before it touches anything.</p></div>
+        </details>
+        <details>
+          <summary>Will my Windows, Mac, or Android apps run?<span class="faq-star" aria-hidden="true">✦</span></summary>
+          <div class="faq-body"><p>Android apps run natively. Desktop apps run through a compatibility
+            layer that we are tuning during the beta — that's half the reason the beta exists.</p></div>
+        </details>
+        <details>
+          <summary>Why is the logo eating the other platforms?<span class="faq-star" aria-hidden="true">✦</span></summary>
+          <div class="faq-body"><p>Because that is, quite literally, the product strategy.</p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="pac-mark" data-pac data-size="28"></span>
+      <span class="brand-word">cookstar<span class="brand-tld">.dev</span></span>
+    </div>
+    <p class="footer-tag">The best of <span style="color:#4cc2ff">Windows</span> ·
+       <span style="color:#e8ecf5">macOS</span> · <span style="color:#3ddc84">Android</span></p>
+    <p class="footer-fine">© 2026 cookstar.dev — made of stars. Film: 48s · 60fps · scored on the beat grid.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
